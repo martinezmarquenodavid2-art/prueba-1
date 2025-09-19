@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reserva Discoteca — Mesas y Botellas</title>
+  <meta name="description" content="Reserva mesa y botellas en nuestra discoteca. ¡Vive la noche al máximo!" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1a1a1a;
+      --card-bg: #252525;
+      --accent: #e91e63;
+      --text-light: #f5f5f5;
+      --text-muted: #bbbbbb;
+      --radius: 10px;
+      --transition: 200ms;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--text-light);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    nav a {
+      margin: 0 10px;
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .cta-btn {
+      background: var(--accent);
+      color: var(--text-light);
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+    .cta-btn:hover {
+      background: #c81a57;
+    }
+    main {
+      margin-top: 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+    }
+    section {
+      margin-top: 40px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card img {
+      width: 100%;
+      border-radius: var(--radius);
+    }
+    .bottles-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 20px;
+    }
+    .bottle-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 15px;
+      text-align: center;
+    }
+    .bottle-card img {
+      width: 100%;
+      max-width: 150px;
+      border-radius: var(--radius);
+    }
+    .bottle-card h4 {
+      margin: 10px 0 5px;
+      color: var(--accent);
+    }
+    .bottle-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    form label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: var(--radius);
+      margin-top: 5px;
+      background: #333;
+      color: var(--text-light);
+    }
+    form button {
+      margin-top: 15px;
+      background: var(--accent);
+      color: var(--text-light);
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+    form button:hover {
+      background: #c81a57;
+    }
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 20px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    @media(max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Discoteca X</div>
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#botellas">Botellas</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="#reservar" class="cta-btn">Reserva Ahora</a>
+    </header>
+    <main id="inicio">
+      <section class="hero">
+        <h1>Vive la Noche en Discoteca X</h1>
+        <p>Reserva tu mesa, tus botellas, y disfruta de una experiencia única.</p>
+      </section>
+
+      <section id="reservar" class="card">
+        <h2>Reserva tu mesa</h2>
+        <form id="formReserva">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+
+          <label for="telefono">Teléfono</label>
+          <input type="text" id="telefono" name="telefono" placeholder="+34 600 000 000" required>
+
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" name="fecha" required>
+
+          <label for="hora">Hora</label>
+          <input type="time" id="hora" name="hora" required>
+
+          <label for="personas">Número de personas</label>
+          <select id="personas" name="personas" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option value="1">1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+            <option value="5">5 personas</option>
+            <option value="6">6+ personas</option>
+          </select>
+
+          <button type="submit">Enviar reserva</button>
+        </form>
+      </section>
+
+      <section id="botellas">
+        <h2>Botellas disponibles</h2>
+        <div class="bottles-list">
+          <div class="bottle-card">
+            <img src="https://via.placeholder.com/150" alt="Botella de Vodka">
+            <h4>Vodka Premium</h4>
+            <p>Botella 70cl + mixers incluidos</p>
+          </div>
+          <div class="bottle-card">
+            <img src="https://via.placeholder.com/150" alt="Whisky Selecto">
+            <h4>Whisky Selecto</h4>
+            <p>Botella 1L + hielo y servicio</p>
+          </div>
+          <div class="bottle-card">
+            <img src="https://via.placeholder.com/150" alt="Champán VIP">
+            <h4>Champán VIP</h4>
+            <p>Botella 75cl con fresas</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="eventos" class="card">
+        <h2>Próximos eventos</h2>
+        <div class="grid-2">
+          <div>
+            <img src="https://via.placeholder.com/400x250" alt="Evento DJ noche">
+          </div>
+          <div>
+            <h3>Sábado Electrónica</h3>
+            <p>Con DJ invitado: Beats & Bass, 23:00 – 05:00</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:20px;">
+          <div>
+            <img src="https://via.placeholder.com/400x250" alt="Evento temática tropical">
+          </div>
+          <div>
+            <h3>Fiesta Tropical</h3>
+            <p>Viernes de colores, música latina, 22:00 – 04:00</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="galeria" class="card">
+        <h2>Galería</h2>
+        <div class="grid-2">
+          <img src="https://via.placeholder.com/400x250" alt="Interior discoteca">
+          <img src="https://via.placeholder.com/400x250" alt="Ambiente fiesta">
+        </div>
+      </section>
+
+      <section id="contacto" class="card">
+        <h2>Contacto</h2>
+        <form id="formContacto">
+          <label for="contactName">Nombre</label>
+          <input type="text" id="contactName" name="contactName" placeholder="Tu nombre" required>
+
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="contactEmail" placeholder="tu@correo.com" required>
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿Tienes dudas? Escríbenos"></textarea>
+
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </section>
+
+    </main>
+    <footer>
+      © <span id="year"></span> Discoteca X. Todos los derechos reservados.
+    </footer>
+  </div>
+
+  <script>
+    // año en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simular envío de formulario de reserva
+    document.getElementById('formReserva').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Reserva enviada. Nos pondremos en contacto contigo pronto.');
+      this.reset();
+    });
+
+    // Simular envío de formulario de contacto
+    document.getElementById('formContacto').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Mensaje recibido. Gracias por contactar.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
